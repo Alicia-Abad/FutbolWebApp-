@@ -1,0 +1,136 @@
+﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomLiga.wo
+// ZoomLiga
+//
+
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebForm.pkg
+Use cWebButton.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+
+Use cligaDataDictionary.dd
+Use cequipoDataDictionary.dd
+
+Object oZoomLiga is a cWebView
+    Set psCaption to "ZoomLiga"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtZoom
+    Set piColumnCount to 12
+    Set pbShowCaption to True
+    Set piMaxWidth to 1024
+
+    Object oliga_DD is a cligaDataDictionary
+    End_Object
+
+    // Equipo como hijo, alimenta la lista embebida (Caso 3.2)
+    Object oequipo_DD is a cequipoDataDictionary
+        Set DDO_Server to oliga_DD
+    End_Object
+
+    Set Main_DD to oliga_DD
+    Set Server  to oliga_DD
+
+
+    Object oligaNombre is a cWebForm
+        Entry_Item liga.Nombre
+        Set psLabel to "Nombre:"
+        Set piColumnSpan to 6
+    End_Object
+
+    Object oligaPais is a cWebForm
+        Entry_Item liga.Pais
+        Set psLabel to "País:"
+        Set piColumnSpan to 6
+    End_Object
+
+    Object oligaEquipos is a cWebForm
+        Entry_Item liga.Equipos
+        Set psLabel to "Nº equipos:"
+        Set piColumnSpan to 3
+    End_Object
+
+    Object oligaEquiposMax is a cWebForm
+        Entry_Item liga.EquiposMax
+        Set psLabel to "Máx. equipos:"
+        Set piColumnSpan to 3
+    End_Object
+
+    // ============================================================
+    // CASO 3.1 -- Botón "Ver equipos de esta liga"
+    // Navega al SelectEquipo, que llega filtrado por la liga
+    // ============================================================
+    Object oBtnVerEquipos is a cWebButton
+        Set psCaption to "Ver equipos de esta liga"
+        Set piColumnSpan to 6
+
+        WebRegisterPath ntNavigateForward oSelectEquipo
+
+        Procedure OnClick
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+    // ============================================================
+    // CASO 3.2 -- Lista embebida con los equipos de la liga
+    // ============================================================
+    Object oEquiposList is a cWebList
+        Set Server to oequipo_DD
+        Set piColumnSpan to 12
+        Set pbServerOnRowClick to True
+        Set pbShowHeader to True
+        Set piHeight to 260
+        Set psCSSClass to "MobileList"
+
+        Object oEqID is a cWebColumn
+            Entry_Item equipo.ID
+            Set psCaption to "ID"
+            Set piWidth to 200
+        End_Object
+
+        Object oEqNombre is a cWebColumn
+            Entry_Item equipo.Nombre
+            Set psCaption to "Equipo"
+            Set piWidth to 1600
+        End_Object
+
+        WebRegisterPath ntNavigateForward oZoomEquipo
+
+        Procedure OnRowClick String sRowId
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSaveButton is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Save"
+            Procedure OnClick
+                Send Request_Save
+            End_Procedure
+        End_Object
+
+        Object oDeleteButton is a cWebMenuItem
+            Set psCSSClass to "WebClearMenuItem"
+            Set psCaption to "Delete"
+            Procedure OnClick
+                Send Request_Delete
+            End_Procedure
+        End_Object
+
+    End_Object
+
+
+    // ============================================================
+    // CASO 1 -- ¿qué pasa con InvokingObject?
+    // En Dashboard -> SelectLiga -> ZoomLiga, hoInvokingView
+    // ============================================================
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+    End_Procedure
+
+End_Object

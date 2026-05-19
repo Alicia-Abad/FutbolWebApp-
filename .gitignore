@@ -1,0 +1,16 @@
+Programs/*.exe
+Programs/*.dbg
+Programs/*.tmp
+Programs/*.log
+AppSrc/*.x64.dep
+AppSrc/*.x64.err
+AppSrc/*.x64.prn
+AppSrc/WebApp.tmp
+*.wso
+Data/*.cch
+Data/*.x64.cch
+IdeSrc/*.dsk
+IdeSrc/Workspace.loc
+IdeSrc/StudioMetaData64.mtd
+AppHtml/DfSessions/
+mintty.*.png

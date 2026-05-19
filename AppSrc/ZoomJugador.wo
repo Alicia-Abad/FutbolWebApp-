@@ -1,0 +1,116 @@
+﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomJugador.wo
+// ZoomJugador
+//
+
+Use cWebView.pkg
+Use cWebForm.pkg
+Use cWebButton.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+
+Use cjugadorDataDictionary.dd
+
+Object oZoomJugador is a cWebView
+    Set psCaption to "ZoomJugador"
+    Set peWebViewStyle to wvsDrilldown
+    // ============================================================
+    // CASO 4 -- "Undefined -> Zoom jugador -> Select posicion".
+    // ============================================================
+    Set peViewType to vtUndefined
+    Set piColumnCount to 12
+    Set pbShowCaption to True
+    Set piMaxWidth to 1024
+
+    Object ojugador_DD is a cjugadorDataDictionary
+    End_Object
+
+    Set Main_DD to ojugador_DD
+    Set Server  to ojugador_DD
+
+
+    Object ojugadorID is a cWebForm
+        Entry_Item jugador.ID
+        Set psLabel to "ID:"
+        Set piColumnSpan to 3
+        Set pbEnabled to False
+    End_Object
+
+    Object ojugadorNombre is a cWebForm
+        Entry_Item jugador.Nombre
+        Set psLabel to "Nombre:"
+        Set piColumnSpan to 4
+    End_Object
+
+    Object ojugadorApellido is a cWebForm
+        Entry_Item jugador.Apellido
+        Set psLabel to "Apellido:"
+        Set piColumnSpan to 5
+    End_Object
+
+    Object ojugadorNacionalidad is a cWebForm
+        Entry_Item jugador.Nacionalidad
+        Set psLabel to "Nacionalidad:"
+        Set piColumnSpan to 12
+    End_Object
+
+    Object oequipoNombre is a cWebForm
+        Entry_Item equipo.Nombre
+        Set psLabel to "Equipo:"
+        Set piColumnSpan to 9
+        Set pbEnabled to False
+    End_Object
+
+    Object oBtnCambiarEquipo is a cWebButton
+        Set psCaption to "Cambiar equipo"
+        Set piColumnSpan to 3
+
+        WebRegisterPath ntNavigateForward oSelectEquipo
+
+        Procedure OnClick
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+    // ============================================================
+    // CASO 4 -- Boton "Ver posiciones"
+    // ============================================================
+    Object oBtnVerPosiciones is a cWebButton
+        Set psCaption to "Ver posiciones"
+        Set piColumnSpan to 12
+
+        WebRegisterPath ntNavigateForward oSelectPosicion
+
+        Procedure OnClick
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSaveButton is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Save"
+            Procedure OnClick
+                Send Request_Save
+            End_Procedure
+        End_Object
+
+        Object oDeleteButton is a cWebMenuItem
+            Set psCSSClass to "WebClearMenuItem"
+            Set psCaption to "Delete"
+            Procedure OnClick
+                Send Request_Delete
+            End_Procedure
+        End_Object
+
+    End_Object
+
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+    End_Procedure
+
+End_Object

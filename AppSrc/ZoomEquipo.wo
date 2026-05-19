@@ -1,0 +1,88 @@
+﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEquipo.wo
+// ZoomEquipo
+//
+
+Use cWebView.pkg
+Use cWebForm.pkg
+Use cWebButton.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+
+Use cequipoDataDictionary.dd
+
+Object oZoomEquipo is a cWebView
+    Set psCaption to "ZoomEquipo"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtZoom
+    Set piColumnCount to 12
+    Set pbShowCaption to True
+    Set piMaxWidth to 1024
+
+    Object oequipo_DD is a cequipoDataDictionary
+    End_Object
+
+    Set Main_DD to oequipo_DD
+    Set Server  to oequipo_DD
+
+
+    Object oequipoID is a cWebForm
+        Entry_Item equipo.ID
+        Set psLabel to "ID:"
+        Set piColumnSpan to 3
+        Set pbEnabled to False
+    End_Object
+
+    Object oequipoNombre is a cWebForm
+        Entry_Item equipo.Nombre
+        Set psLabel to "Nombre:"
+        Set piColumnSpan to 9
+    End_Object
+
+    Object oligaNombre is a cWebForm
+        Entry_Item liga.Nombre
+        Set psLabel to "Liga:"
+        Set piColumnSpan to 9
+        Set pbEnabled to False
+    End_Object
+
+    // ============================================================
+    // CASO 2 -- child -> Zoom hijo -> Select padre
+    // Botón "Cambiar liga": abre SelectLiga.
+    // ============================================================
+    Object oBtnCambiarLiga is a cWebButton
+        Set psCaption to "Cambiar liga"
+        Set piColumnSpan to 3
+
+        WebRegisterPath ntNavigateForward oSelectLiga
+
+        Procedure OnClick
+            Send NavigatePath
+        End_Procedure
+    End_Object
+
+
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSaveButton is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Save"
+            Procedure OnClick
+                Send Request_Save
+            End_Procedure
+        End_Object
+
+        Object oDeleteButton is a cWebMenuItem
+            Set psCSSClass to "WebClearMenuItem"
+            Set psCaption to "Delete"
+            Procedure OnClick
+                Send Request_Delete
+            End_Procedure
+        End_Object
+
+    End_Object
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+    End_Procedure
+
+End_Object

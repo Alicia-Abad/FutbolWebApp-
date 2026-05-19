@@ -1,0 +1,66 @@
+﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomPosicion.wo
+// ZoomPosicion
+//
+
+Use cWebView.pkg
+Use cWebForm.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+
+Use cposicionDataDictionary.dd
+
+Object oZoomPosicion is a cWebView
+    Set psCaption to "ZoomPosicion"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtZoom
+    Set piColumnCount to 12
+    Set pbShowCaption to True
+    Set piMaxWidth to 1024
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
+
+    Set Main_DD to oposicion_DD
+    Set Server  to oposicion_DD
+
+
+    Object oposicionID is a cWebForm
+        Entry_Item posicion.ID
+        Set psLabel to "ID:"
+        Set piColumnSpan to 3
+        Set pbEnabled to False
+    End_Object
+
+    Object oposicionNombre is a cWebForm
+        Entry_Item posicion.Nombre
+        Set psLabel to "Nombre:"
+        Set piColumnSpan to 9
+    End_Object
+
+
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSaveButton is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Save"
+            Procedure OnClick
+                Send Request_Save
+            End_Procedure
+        End_Object
+
+        Object oDeleteButton is a cWebMenuItem
+            Set psCSSClass to "WebClearMenuItem"
+            Set psCaption to "Delete"
+            Procedure OnClick
+                Send Request_Delete
+            End_Procedure
+        End_Object
+
+    End_Object
+
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+    End_Procedure
+
+End_Object
